@@ -13,6 +13,30 @@ export default function Dashboard() {
   const [profile, setProfile] = useState(null);
   const [txs, setTxs] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [showSend, setShowSend] = useState(false);
+  const [toEmail, setToEmail] = useState("");
+  const [amt, setAmt] = useState("");
+  const [sendMsg, setSendMsg] = useState("");
+  const [sending, setSending] = useState(false);
+
+  async function refresh() {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
+    const { data: prof } = await supabase.from("profiles").select("*").eq("id", user.id).single();
+    setProfile(prof);
+    const { data: tx } = await supabase.from("transactions").select("*").eq("user_id", user.id).order("created_at", { ascending: false }).limit(20);
+    setTxs(tx || []);
+  }
+
+  async function sendMoney(e) {
+    e.preventDefault(); setSendMsg(""); setSending(true);
+    const { error } = await supabase.rpc("ar_transfer", { p_to_email: toEmail, p_amount: parseFloat(amt), p_note: null });
+    setSending(false);
+    if (error) { setSendMsg(error.message); return; }
+    setSendMsg("Sent ✓"); setToEmail(""); setAmt("");
+    await refresh();
+    setTimeout(() => { setShowSend(false); setSendMsg(""); }, 1300);
+  }
 
   useEffect(() => {
     (async () => {
@@ -52,9 +76,17 @@ export default function Dashboard() {
           <span>Total balance</span>
           <b>{money(profile?.balance, cur)}</b>
           <div className="dash-actions">
-            <a className="btn primary" href="#">Send money</a>
-            <a className="btn ghost" href="#">Add money</a>
+            <button className="btn primary" onClick={() => setShowSend((s) => !s)}>Send money</button>
+            <a className="btn ghost" href="/contact">Add money</a>
           </div>
+          {showSend && (
+            <form className="send-box" onSubmit={sendMoney}>
+              <input type="email" placeholder="Recipient's AR Global email" value={toEmail} onChange={(e) => setToEmail(e.target.value)} required />
+              <input type="number" step="0.01" min="0" placeholder={`Amount (${cur})`} value={amt} onChange={(e) => setAmt(e.target.value)} required />
+              <button className="btn light" type="submit" disabled={sending}>{sending ? "Sending…" : "Send"}</button>
+              {sendMsg && <span className={"send-msg" + (sendMsg.includes("✓") ? " ok" : "")}>{sendMsg}</span>}
+            </form>
+          )}
         </div>
 
         <div className="dash-grid">

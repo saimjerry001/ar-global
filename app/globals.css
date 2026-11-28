@@ -690,3 +690,13 @@ a.btn { text-decoration: none; }
 .shot-note.ok .sn-flag { box-shadow: 0 0 0 2px #3BD27E; }
 .shot-note.blue .sn-flag { box-shadow: 0 0 0 2px var(--brand); }
 .tinitial { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 18px; color: #fff; background: linear-gradient(135deg, var(--sky), var(--brand)); flex-shrink: 0; }
+
+
+/* ===== Send money inline form (dashboard) ===== */
+.send-box { margin-top: 16px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); border-radius: 14px; padding: 14px; display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 10px; align-items: center; }
+.send-box input { padding: 11px 13px; border-radius: 10px; border: 0; font: inherit; font-size: 15px; color: var(--ink); }
+.send-box input:focus { outline: 2px solid var(--sky); }
+.send-box .btn.light { white-space: nowrap; }
+.send-msg { grid-column: 1 / -1; color: #FFD7D5; font-size: 14px; font-weight: 600; }
+.send-msg.ok { color: #9FF3C8; }
+@media (max-width: 620px){ .send-box { grid-template-columns: 1fr; } }
