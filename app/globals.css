@@ -570,3 +570,19 @@ body { color: #27456F; background: #fff; }
 .btn.light:hover { transform: translateY(-2px); }
 a.btn { text-decoration: none; }
 .nav-cta .btn.login { background: #fff; color: var(--ink); border-color: var(--line); }
+
+
+/* ===== Next.js pages: pricing + contact extras ===== */
+.plan { position: relative; }
+.plan-price { font-size: 34px; font-weight: 800; color: #1B3F73; letter-spacing: -.5px; margin: 6px 0 4px; }
+.plan h3 { margin: 0; }
+.plan p { color: var(--muted); }
+.plan ul { list-style: none; padding: 0; margin: 18px 0 24px; display: grid; gap: 12px; }
+.plan ul li { display: flex; gap: 10px; align-items: flex-start; color: #27456F; }
+.plan ul li::before { content: "\2713"; color: var(--ok); font-weight: 800; }
+.plan .btn { margin-top: auto; justify-content: center; text-align: center; }
+.plan.featured { border-color: rgba(44,90,160,.45); box-shadow: 0 30px 70px -34px rgba(27,63,115,.5); }
+.plan-badge { position: absolute; top: -13px; left: 30px; background: var(--brand); color: #fff; font-weight: 800; font-size: 12px; border-radius: 999px; padding: 5px 14px; }
+.form-done { text-align: center; padding: 20px 6px; }
+.form-done h3 { color: var(--ok); margin-bottom: 8px; }
+.page-hero .lead { margin-top: 10px; }
