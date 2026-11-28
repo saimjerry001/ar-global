@@ -194,8 +194,8 @@ export default function Home(){
         </div>
         <div className="shot reveal from-right">
           <img className="shot-img" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1100&q=80" alt="Sending money with AR Global" loading="lazy"/>
-          <div className="shot-note ok"><span className="ps-ic">&#10003;</span><div><b>Received</b><small>1,030.95 EUR &middot; just now</small></div></div>
-          <div className="shot-note blue"><span className="ps-ic blue">&uarr;</span><div><b>Sent</b><small>1,100.00 USD &middot; in seconds</small></div></div>
+          <div className="shot-note ok"><img className="sn-flag" src="https://flagcdn.com/w40/eu.png" alt=""/><div><b>Received</b><small>1,030.95 EUR</small></div></div>
+          <div className="shot-note blue"><img className="sn-flag" src="https://flagcdn.com/w40/us.png" alt=""/><div><b>Sent</b><small>1,100.00 USD</small></div></div>
         </div>
       </div></div></section>
 
@@ -256,7 +256,7 @@ export default function Home(){
             <div className={"tcard reveal d"+(i+1)} key={nm}>
               <div className="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
               <p>&ldquo;{q}&rdquo;</p>
-              <div className="tperson"><img src={img} alt={nm} loading="lazy"/><div><b>{nm}</b><small>{role}</small></div></div>
+              <div className="tperson"><span className="tinitial">{nm.charAt(0)}</span><div><b>{nm}</b><small>{role}</small></div></div>
             </div>
           ))}
         </div>

@@ -682,3 +682,11 @@ a.btn { text-decoration: none; }
 .sm-top span { color: var(--brand); font-size: 14px; }
 .sm-top small { color: var(--muted); margin-left: auto; font-size: 12.5px; }
 .sm-item p { margin: 0; color: #27456F; }
+
+
+/* ===== v2.2 Wise-style overlay flags + initials ===== */
+.sn-flag { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex-shrink: 0; box-shadow: 0 0 0 1px var(--line); }
+.shot-note { gap: 12px; }
+.shot-note.ok .sn-flag { box-shadow: 0 0 0 2px #3BD27E; }
+.shot-note.blue .sn-flag { box-shadow: 0 0 0 2px var(--brand); }
+.tinitial { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 18px; color: #fff; background: linear-gradient(135deg, var(--sky), var(--brand)); flex-shrink: 0; }
