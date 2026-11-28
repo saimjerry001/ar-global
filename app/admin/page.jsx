@@ -12,6 +12,7 @@ export default function Admin() {
   const [ready, setReady] = useState(false);
   const [allowed, setAllowed] = useState(false);
   const [users, setUsers] = useState([]);
+  const [support, setSupport] = useState([]);
   const [sel, setSel] = useState("");
   const [kind, setKind] = useState("received");
   const [amount, setAmount] = useState("");
@@ -21,6 +22,8 @@ export default function Admin() {
   async function load() {
     const { data } = await supabase.from("profiles").select("*").order("created_at", { ascending: false });
     setUsers(data || []);
+    const { data: sm } = await supabase.from("support_messages").select("*").order("created_at", { ascending: false }).limit(30);
+    setSupport(sm || []);
   }
 
   useEffect(() => {
@@ -104,6 +107,22 @@ export default function Admin() {
             ))}
             {users.length === 0 && <p className="dash-empty">No accounts yet.</p>}
           </div>
+        </div>
+
+        <div className="dash-card" style={{ marginTop: 22 }}>
+          <h3>Support messages ({support.length})</h3>
+          {support.length === 0 ? (
+            <p className="dash-empty">No support messages yet.</p>
+          ) : (
+            <div className="sm-list">
+              {support.map((m) => (
+                <div className="sm-item" key={m.id}>
+                  <div className="sm-top"><b>{m.name || "Visitor"}</b><span>{m.email}</span><small>{new Date(m.created_at).toLocaleString()}</small></div>
+                  <p>{m.message}</p>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </main>
     </div>

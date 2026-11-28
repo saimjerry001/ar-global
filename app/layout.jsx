@@ -1,4 +1,5 @@
 import "./globals.css";
+import SupportWidget from "../components/SupportWidget";
 
 export const metadata = {
   title: "AR Global — Your money, made simple",
@@ -19,6 +20,7 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <div className="blocks">{children}</div>
+        <SupportWidget />
       </body>
     </html>
   );

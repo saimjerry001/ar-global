@@ -14,10 +14,11 @@ export default function Register() {
   async function onSubmit(e) {
     e.preventDefault();
     setErr(""); setBusy(true);
+    const redirectTo = typeof window !== "undefined" ? `${window.location.origin}/login` : undefined;
     const { error } = await supabase.auth.signUp({
       email,
       password: pw,
-      options: { data: { full_name: name } },
+      options: { data: { full_name: name }, emailRedirectTo: redirectTo },
     });
     setBusy(false);
     if (error) setErr(error.message);
