@@ -617,3 +617,29 @@ a.btn { text-decoration: none; }
 .dash-card p { margin: 6px 0; color: #27456F; }
 .dash-empty { color: var(--muted); }
 @media (max-width: 760px){ .dash-grid { grid-template-columns: 1fr; } }
+
+
+/* ===== Transactions list + admin ===== */
+.tx-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+.tx-row { display: flex; align-items: center; gap: 12px; padding: 12px 6px; border-bottom: 1px solid var(--line); }
+.tx-row:last-child { border-bottom: 0; }
+.tx-ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; flex-shrink: 0; }
+.tx-ic.in { background: #E3F6EE; color: var(--ok); }
+.tx-ic.out { background: var(--ice); color: var(--brand); }
+.tx-main { flex: 1; min-width: 0; }
+.tx-main b { display: block; color: #1B3F73; font-size: 14.5px; }
+.tx-main small { color: var(--muted); }
+.tx-amt { font-weight: 800; }
+.tx-amt.in { color: var(--ok); }
+.tx-amt.out { color: #27456F; }
+
+.admin-form { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.4fr auto; gap: 10px; align-items: center; }
+.admin-form select, .admin-form input { padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 15px; color: var(--ink); background: #fff; }
+.admin-form .btn { white-space: nowrap; }
+.admin-msg { margin: 12px 0 0; color: var(--brand); font-weight: 600; }
+.admin-table { margin-top: 6px; }
+.admin-head, .admin-rowr { display: grid; grid-template-columns: 1.6fr 1fr .8fr; gap: 10px; padding: 11px 6px; }
+.admin-head { font-weight: 700; color: var(--muted); font-size: 13px; border-bottom: 2px solid var(--line); }
+.admin-rowr { border-bottom: 1px solid var(--line); color: #27456F; }
+.admin-rowr span:last-child { font-weight: 800; color: #1B3F73; }
+@media (max-width: 760px){ .admin-form { grid-template-columns: 1fr 1fr; } }
