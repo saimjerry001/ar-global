@@ -723,3 +723,13 @@ a.btn { text-decoration: none; }
 .arcard-chip { width: 44px; height: 32px; border-radius: 7px; background: linear-gradient(135deg, #F4D37A, #C9A54E); }
 .arcard-num { font-size: 19px; letter-spacing: 2px; }
 .arcard-row { display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 1px; opacity: .85; }
+
+
+/* ===== v2.4 Receive money: account details card ===== */
+.acct-card { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 24px; box-shadow: 0 40px 90px -40px rgba(11,31,58,.45); max-width: 380px; }
+.acct-title { margin: 0 0 16px; color: #1B3F73; font-size: 16px; }
+.acct-row { display: flex; align-items: center; gap: 13px; padding: 13px 0; border-top: 1px solid var(--line); }
+.acct-row:first-of-type { border-top: 0; }
+.acct-row img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px var(--line); }
+.acct-row b { display: block; color: #1B3F73; font-size: 15px; }
+.acct-row small { color: var(--muted); letter-spacing: 1px; font-size: 13px; }

@@ -204,6 +204,18 @@ export default function Home(){
         </div>
       </div></div></section>
 
+      {/* TRANSPARENT PRICING */}
+      <section className="section ice"><div className="wrap">
+        <div className="head center"><h2 className="reveal">100% transparent pricing</h2><p className="lead reveal d1">Banks and other providers inflate the mid-market exchange rate to hide fees and make you pay more. Not AR Global &mdash; you always get our stand-out rate, like the one on Google.</p></div>
+        <div className="compare reveal">
+          <div className="cmp-row best"><div className="cmp-name"><span className="cmp-badge">AR Global</span></div><div className="cmp-amt">909.49 EUR</div></div>
+          <div className="cmp-row"><div className="cmp-name">Typical bank transfer</div><div className="cmp-amt">886.40 EUR</div></div>
+          <div className="cmp-row"><div className="cmp-name">Other money providers</div><div className="cmp-amt">883.46 EUR</div></div>
+          <p className="cmp-foot">Illustrative example on a 1,000 USD transfer. Your recipient keeps more because our fees are low and shown upfront.</p>
+          <div style={{ textAlign: "center", marginTop: 20 }}><a className="btn primary" href="/register">Send money now &rarr;</a></div>
+        </div>
+      </div></section>
+
       {/* SAVE ON SPENDING */}
       <section className="section ice"><div className="wrap"><div className="grid-2">
         <div className="arcard-wrap reveal from-left">
@@ -219,6 +231,22 @@ export default function Home(){
           <p className="lead">Pay and withdraw worldwide without hidden fees or inflated exchange rates. One card, wherever you are.</p>
           <ul className="checks"><li>Spend in 50+ countries</li><li>No hidden markups on the rate</li><li>Freeze or unfreeze your card anytime</li></ul>
           <a className="btn ghost" href="/services" style={{ marginTop: 6 }}>Learn about AR Global cards</a>
+        </div>
+      </div></div></section>
+
+      {/* RECEIVE MONEY FAST */}
+      <section className="section"><div className="wrap"><div className="grid-2">
+        <div className="acct-card reveal from-left">
+          <h4 className="acct-title">Your account details</h4>
+          <div className="acct-row"><img src="https://flagcdn.com/w40/us.png" alt=""/><div><b>USD account</b><small>9900 0003 8214 2325</small></div></div>
+          <div className="acct-row"><img src="https://flagcdn.com/w40/eu.png" alt=""/><div><b>EUR account</b><small>BE09 9670 1234 5678</small></div></div>
+          <div className="acct-row"><img src="https://flagcdn.com/w40/gb.png" alt=""/><div><b>GBP account</b><small>23-14-70 &middot; 1234 5678</small></div></div>
+        </div>
+        <div className="reveal from-right">
+          <h2>Receive money fast</h2>
+          <p className="lead">Get paid easily in other currencies with local account details. Share them like a local bank account, anywhere in the world.</p>
+          <ul className="checks"><li>Get paid in 20+ currencies</li><li>Local account details that feel like home</li><li>Money lands in seconds, not days</li></ul>
+          <a className="btn ghost" href="/register" style={{ marginTop: 6 }}>Explore getting paid</a>
         </div>
       </div></div></section>
 
@@ -241,17 +269,6 @@ export default function Home(){
         <div className="head center"><h2 className="reveal">Get started in three steps</h2><p className="lead reveal d1">From sign up to your first transfer in just a few minutes.</p></div>
         <div className="steps">
           {steps.map(([t,d],i)=><div className={"step reveal d"+(i+1)} key={t}><h3>{t}</h3><p>{d}</p></div>)}
-        </div>
-      </div></section>
-
-      {/* COMPARE */}
-      <section className="section ice"><div className="wrap">
-        <div className="head center"><h2 className="reveal">100% transparent pricing</h2><p className="lead reveal d1">Banks and other providers inflate the mid-market exchange rate to hide fees and make you pay more. Not AR Global &mdash; you always get our stand-out rate.</p></div>
-        <div className="compare reveal">
-          <div className="cmp-row best"><div className="cmp-name"><span className="cmp-badge">AR Global</span></div><div className="cmp-amt">909.49 EUR</div></div>
-          <div className="cmp-row"><div className="cmp-name">Typical bank transfer</div><div className="cmp-amt">886.40 EUR</div></div>
-          <div className="cmp-row"><div className="cmp-name">Other money providers</div><div className="cmp-amt">883.46 EUR</div></div>
-          <p className="cmp-foot">Illustrative example on a 1,000 USD → EUR transfer paid via ACH. Your recipient keeps more because our fees are low and shown upfront.</p>
         </div>
       </div></section>
 
