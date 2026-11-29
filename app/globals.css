@@ -700,3 +700,26 @@ a.btn { text-decoration: none; }
 .send-msg { grid-column: 1 / -1; color: #FFD7D5; font-size: 14px; font-weight: 600; }
 .send-msg.ok { color: #9FF3C8; }
 @media (max-width: 620px){ .send-box { grid-template-columns: 1fr; } }
+
+
+/* ===== v2.3 Balance card + AR debit card ===== */
+.balwrap { position: relative; display: flex; justify-content: center; align-items: center; min-height: 320px; }
+.balcard { position: relative; z-index: 3; width: 340px; max-width: 100%; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 24px; box-shadow: 0 40px 90px -36px rgba(11,31,58,.5); }
+.bc-top { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-weight: 700; }
+.bc-flag { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px var(--line); }
+.bc-amt { font-size: 44px; font-weight: 800; color: #1B3F73; letter-spacing: -1px; margin: 6px 0 14px; }
+.bc-amt span { font-size: 24px; color: var(--muted); }
+.bc-acc { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; letter-spacing: 1px; }
+.bc-live { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px rgba(31,157,107,.2); }
+.bc-chip { position: absolute; z-index: 1; width: 300px; height: 150px; border-radius: 20px; background: #fff; border: 1px solid var(--line); display: grid; place-items: start end; padding: 14px; box-shadow: 0 30px 60px -40px rgba(11,31,58,.4); }
+.bc-chip img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+.bc-chip.c1 { transform: translateY(-46px) rotate(-5deg); z-index: 2; }
+.bc-chip.c2 { transform: translateY(-74px) rotate(-10deg); z-index: 1; }
+
+.arcard-wrap { display: flex; justify-content: center; align-items: center; min-height: 300px; }
+.arcard { width: 360px; max-width: 100%; aspect-ratio: 1.6 / 1; border-radius: 20px; padding: 24px; color: #fff; background: linear-gradient(135deg, #2C5AA0, #0B1F3A); box-shadow: 0 40px 90px -34px rgba(11,31,58,.6); display: flex; flex-direction: column; justify-content: space-between; transform: rotate(-4deg); transition: transform .3s ease; }
+.arcard:hover { transform: rotate(0deg) translateY(-4px); }
+.arcard-head { display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 18px; }
+.arcard-chip { width: 44px; height: 32px; border-radius: 7px; background: linear-gradient(135deg, #F4D37A, #C9A54E); }
+.arcard-num { font-size: 19px; letter-spacing: 2px; }
+.arcard-row { display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 1px; opacity: .85; }
