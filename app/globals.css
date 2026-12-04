@@ -711,7 +711,7 @@ a.btn { text-decoration: none; }
 .bc-amt span { font-size: 24px; color: var(--muted); }
 .bc-acc { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; letter-spacing: 1px; }
 .bc-live { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px rgba(31,157,107,.2); }
-.bc-chip { position: absolute; z-index: 1; width: 300px; height: 150px; border-radius: 20px; background: #fff; border: 1px solid var(--line); display: grid; place-items: start end; padding: 14px; box-shadow: 0 30px 60px -40px rgba(11,31,58,.4); }
+.bc-chip { position: absolute; z-index: 1; width: 300px; height: 150px; border-radius: 20px; background: #D8E5F7; border: 1px solid var(--line); display: grid; place-items: start end; padding: 14px; box-shadow: 0 30px 60px -40px rgba(11,31,58,.4); }
 .bc-chip img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
 .bc-chip.c1 { transform: translateY(-46px) rotate(-5deg); z-index: 2; }
 .bc-chip.c2 { transform: translateY(-74px) rotate(-10deg); z-index: 1; }
@@ -726,7 +726,7 @@ a.btn { text-decoration: none; }
 
 
 /* ===== v2.4 Receive money: account details card ===== */
-.acct-card { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 24px; box-shadow: 0 40px 90px -40px rgba(11,31,58,.45); max-width: 380px; }
+.acct-card { background: #D8E5F7; border: 1px solid var(--line); border-radius: 22px; padding: 24px; box-shadow: 0 40px 90px -40px rgba(11,31,58,.45); max-width: 380px; }
 .acct-title { margin: 0 0 16px; color: #1B3F73; font-size: 16px; }
 .acct-row { display: flex; align-items: center; gap: 13px; padding: 13px 0; border-top: 1px solid var(--line); }
 .acct-row:first-of-type { border-top: 0; }
