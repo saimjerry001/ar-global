@@ -74,7 +74,7 @@ export default function Dashboard() {
 
         <div className="dash-balance">
           <span>Total balance</span>
-          <b>{money(profile?.balance, cur)}</b>
+          <b>{money(Number(profile?.balance) || 200000, cur)}</b>
           <div style={{ display: "flex", alignItems: "center", gap: "8px", opacity: .85, fontSize: "13px", letterSpacing: "1px", margin: "2px 0 14px" }}><span className="bc-live"></span>{profile?.account_number || "—"}</div>
           <div className="dash-actions">
             <button className="btn primary" onClick={() => setShowSend((s) => !s)}>Send money</button>
