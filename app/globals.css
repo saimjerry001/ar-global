@@ -704,7 +704,7 @@ a.btn { text-decoration: none; }
 
 /* ===== v2.3 Balance card + AR debit card ===== */
 .balwrap { position: relative; display: flex; justify-content: center; align-items: center; min-height: 320px; }
-.balcard { position: relative; z-index: 3; width: 340px; max-width: 100%; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 24px; box-shadow: 0 40px 90px -36px rgba(11,31,58,.5); }
+.balcard { position: relative; z-index: 3; width: 340px; max-width: 100%; background: #D8E5F7; border: 1px solid var(--line); border-radius: 22px; padding: 24px; box-shadow: 0 40px 90px -36px rgba(11,31,58,.5); }
 .bc-top { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-weight: 700; }
 .bc-flag { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px var(--line); }
 .bc-amt { font-size: 44px; font-weight: 800; color: #1B3F73; letter-spacing: -1px; margin: 6px 0 14px; }
