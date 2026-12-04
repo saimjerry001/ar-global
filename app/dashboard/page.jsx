@@ -75,6 +75,7 @@ export default function Dashboard() {
         <div className="dash-balance">
           <span>Total balance</span>
           <b>{money(profile?.balance, cur)}</b>
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", opacity: .85, fontSize: "13px", letterSpacing: "1px", margin: "2px 0 14px" }}><span className="bc-live"></span>{profile?.account_number || "—"}</div>
           <div className="dash-actions">
             <button className="btn primary" onClick={() => setShowSend((s) => !s)}>Send money</button>
             <a className="btn ghost" href="/contact">Add money</a>
@@ -111,6 +112,7 @@ export default function Dashboard() {
           </div>
           <div className="dash-card">
             <h3>Your details</h3>
+            <p><b>Account no:</b> {profile?.account_number || "—"}</p>
             <p><b>Name:</b> {name}</p>
             <p><b>Email:</b> {user.email}</p>
             <p><b>Status:</b> Active</p>
