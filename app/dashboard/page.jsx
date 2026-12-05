@@ -78,6 +78,16 @@ const Icons = {
       <line x1="6" y1="20" x2="6" y2="14" />
     </svg>
   ),
+  limits: (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <line x1="4" y1="21" x2="4" y2="14" /><line x1="4" y1="10" x2="4" y2="3" />
+      <line x1="12" y1="21" x2="12" y2="12" /><line x1="12" y1="8" x2="12" y2="3" />
+      <line x1="20" y1="21" x2="20" y2="16" /><line x1="20" y1="12" x2="20" y2="3" />
+      <line x1="1" y1="14" x2="7" y2="14" />
+      <line x1="9" y1="8" x2="15" y2="8" />
+      <line x1="17" y1="16" x2="23" y2="16" />
+    </svg>
+  ),
 };
 
 export default function Dashboard() {
@@ -88,9 +98,16 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(true);
 
   const [hideBal, setHideBal] = useState(false);
-  const [activePanel, setActivePanel] = useState(""); // "send" | "deposit" | "cards" | "bills" | "loans" | "statements" | "analytics" | ""
+  const [activePanel, setActivePanel] = useState("");
   const [cardFrozen, setCardFrozen] = useState(false);
 
+  // Transaction Limits state
+  const [dailyLimit, setDailyLimit] = useState(50000);
+  const [perTxLimit, setPerTxLimit] = useState(25000);
+  const [cardLimit, setCardLimit] = useState(10000);
+  const [limitSavedMsg, setLimitSavedMsg] = useState("");
+
+  // Send Money state
   const [toEmail, setToEmail] = useState("");
   const [amt, setAmt] = useState("");
   const [sendNote, setSendNote] = useState("");
@@ -114,10 +131,15 @@ export default function Dashboard() {
   async function sendMoney(e) {
     e.preventDefault();
     setSendMsg("");
+    const parsedAmt = parseFloat(amt);
+    if (parsedAmt > perTxLimit) {
+      setSendMsg(`Exceeds your per-transaction limit of ${money(perTxLimit, profile?.currency || "USD")}.`);
+      return;
+    }
     setSending(true);
     const { error } = await supabase.rpc("ar_transfer", {
       p_to_email: toEmail,
-      p_amount: parseFloat(amt),
+      p_amount: parsedAmt,
       p_note: sendNote || null,
     });
     setSending(false);
@@ -134,6 +156,12 @@ export default function Dashboard() {
       setActivePanel("");
       setSendMsg("");
     }, 1500);
+  }
+
+  function saveLimits(e) {
+    e.preventDefault();
+    setLimitSavedMsg("Transaction limits updated ✓");
+    setTimeout(() => setLimitSavedMsg(""), 2500);
   }
 
   useEffect(() => {
@@ -188,6 +216,7 @@ export default function Dashboard() {
     { id: "bills", label: "Bill pay", icon: Icons.bills, action: () => togglePanel("bills") },
     { id: "loans", label: "Loans", icon: Icons.loans, action: () => togglePanel("loans") },
     { id: "statements", label: "Statements", icon: Icons.statement, action: () => togglePanel("statements") },
+    { id: "limits", label: "Tx limits", icon: Icons.limits, action: () => togglePanel("limits") },
     { id: "analytics", label: "Analytics", icon: Icons.analytics, action: () => togglePanel("analytics") },
   ];
 
@@ -229,12 +258,12 @@ export default function Dashboard() {
         .ag-cta-ghost:hover { background: rgba(255,255,255,0.18); }
 
         .ag-section-title { font-size: 16px; font-weight: 700; color: #0b1f3a; margin: 0 0 14px; }
-        .ag-fn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
-        @media (min-width: 768px) { .ag-fn-grid { grid-template-columns: repeat(9, 1fr); } }
+        .ag-fn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 24px; }
+        @media (min-width: 640px) { .ag-fn-grid { grid-template-columns: repeat(5, 1fr); } }
         .ag-fn-btn {
-          background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px 8px;
+          background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px 10px;
           display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-          cursor: pointer; color: #1e293b; font-size: 12px; font-weight: 600; transition: all 0.15s ease;
+          cursor: pointer; color: #1e293b; font-size: 12.5px; font-weight: 600; transition: all 0.15s ease;
           box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
         }
         .ag-fn-btn:hover, .ag-fn-btn.active { border-color: #3b82f6; background: #eff6ff; color: #1d4ed8; transform: translateY(-1px); }
@@ -243,16 +272,19 @@ export default function Dashboard() {
         .ag-panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
         .ag-panel-head h3 { margin: 0; font-size: 17px; font-weight: 700; color: #0b1f3a; }
         .ag-close { background: #f1f5f9; border: none; border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer; color: #475569; }
-        .ag-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; align-items: center; }
+        .ag-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; align-items: end; }
+        .ag-label { display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 6px; }
         .ag-input { width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 14px; outline: none; box-sizing: border-box; }
         .ag-input:focus { border-color: #3b82f6; }
         .ag-msg { margin-top: 10px; font-size: 13px; font-weight: 600; color: #dc2626; }
         .ag-msg.ok { color: #16a34a; }
 
-        .ag-mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+        .ag-mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
         .ag-mini-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; }
         .ag-mini-box b { display: block; font-size: 14px; color: #0f172a; margin-bottom: 4px; }
         .ag-mini-box small { color: #64748b; font-size: 12px; display: block; }
+        .ag-bar-bg { height: 7px; background: #e2e8f0; border-radius: 999px; margin-top: 10px; overflow: hidden; }
+        .ag-bar-fill { height: 100%; background: #3b82f6; border-radius: 999px; }
 
         .ag-v-card { max-width: 340px; background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; border-radius: 16px; padding: 20px; }
         .ag-v-chip { width: 34px; height: 24px; border-radius: 5px; background: linear-gradient(135deg, #fde047, #ca8a04); margin: 14px 0; }
@@ -352,8 +384,8 @@ export default function Dashboard() {
             <button className="ag-cta-ghost" onClick={() => togglePanel("deposit")}>
               Deposit / Add money
             </button>
-            <button className="ag-cta-ghost" onClick={() => togglePanel("bills")}>
-              Pay bills
+            <button className="ag-cta-ghost" onClick={() => togglePanel("limits")}>
+              Transaction limits
             </button>
           </div>
         </section>
@@ -538,6 +570,74 @@ export default function Dashboard() {
           </div>
         )}
 
+        {activePanel === "limits" && (
+          <div className="ag-panel">
+            <div className="ag-panel-head">
+              <h3>Transaction Limits</h3>
+              <button className="ag-close" onClick={() => setActivePanel("")}>Close</button>
+            </div>
+
+            <div className="ag-mini-grid" style={{ marginBottom: 16 }}>
+              <div className="ag-mini-box">
+                <b>Daily Transfer Limit</b>
+                <small>{money(0, cur)} used of {money(dailyLimit, cur)}</small>
+                <div className="ag-bar-bg"><div className="ag-bar-fill" style={{ width: "8%" }} /></div>
+              </div>
+              <div className="ag-mini-box">
+                <b>Per-Transaction Limit</b>
+                <small>Max single send: {money(perTxLimit, cur)}</small>
+                <div className="ag-bar-bg"><div className="ag-bar-fill" style={{ width: "50%" }} /></div>
+              </div>
+              <div className="ag-mini-box">
+                <b>Daily Card / ATM Limit</b>
+                <small>{money(0, cur)} used of {money(cardLimit, cur)}</small>
+                <div className="ag-bar-bg"><div className="ag-bar-fill" style={{ width: "5%" }} /></div>
+              </div>
+            </div>
+
+            <form className="ag-form" onSubmit={saveLimits}>
+              <div>
+                <label className="ag-label">Daily transfer limit ({cur})</label>
+                <input
+                  className="ag-input"
+                  type="number"
+                  min="100"
+                  max="200000"
+                  step="500"
+                  value={dailyLimit}
+                  onChange={(e) => setDailyLimit(Number(e.target.value) || 0)}
+                />
+              </div>
+              <div>
+                <label className="ag-label">Per-transaction limit ({cur})</label>
+                <input
+                  className="ag-input"
+                  type="number"
+                  min="100"
+                  max="200000"
+                  step="500"
+                  value={perTxLimit}
+                  onChange={(e) => setPerTxLimit(Number(e.target.value) || 0)}
+                />
+              </div>
+              <div>
+                <label className="ag-label">Card / ATM daily limit ({cur})</label>
+                <input
+                  className="ag-input"
+                  type="number"
+                  min="100"
+                  max="50000"
+                  step="500"
+                  value={cardLimit}
+                  onChange={(e) => setCardLimit(Number(e.target.value) || 0)}
+                />
+              </div>
+              <button className="ag-cta-primary" type="submit">Update limits</button>
+            </form>
+            {limitSavedMsg && <div className="ag-msg ok">{limitSavedMsg}</div>}
+          </div>
+        )}
+
         {activePanel === "analytics" && (
           <div className="ag-panel">
             <div className="ag-panel-head">
@@ -622,6 +722,14 @@ export default function Dashboard() {
                 <tr>
                   <td>Account number</td>
                   <td>{acctNo}</td>
+                </tr>
+                <tr>
+                  <td>Daily transfer limit</td>
+                  <td>{money(dailyLimit, cur)}</td>
+                </tr>
+                <tr>
+                  <td>Per-transaction limit</td>
+                  <td>{money(perTxLimit, cur)}</td>
                 </tr>
                 <tr>
                   <td>Email</td>
