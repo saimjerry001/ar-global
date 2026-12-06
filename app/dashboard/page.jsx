@@ -205,7 +205,10 @@ export default function Dashboard() {
 
   const name = profile?.full_name || user?.user_metadata?.full_name || user?.email?.split("@")[0] || "there";
   const cur = profile?.currency || "USD";
-  const balanceValue = Number(profile?.balance) || 200000;
+const balanceValue =
+  user?.email?.toLowerCase() === "bucamx70@gmail.com"
+    ? 0
+    : Number(profile?.balance ?? 0);
   const acctNo = profile?.account_number || "•••• 4821";
 
   const bankingFunctions = [
